@@ -88,11 +88,14 @@ function quiz() {
   const i=questionIndex;
   app.innerHTML=`<section class="quiz scene"><div class="quiz-top"><button id="prev" class="quiet" ${i===0?'disabled':''}>이전</button><span class="step">${String(i+1).padStart(2,'0')} / 10</span></div>
   <div class="progress" role="progressbar" aria-label="질문 진행" aria-valuenow="${i+1}" aria-valuemin="0" aria-valuemax="10">${ITEMS.map((_,n)=>`<span class="${n<=i?'done':''}"></span>`).join('')}</div>
-  <form id="f"><fieldset class="question"><legend tabindex="-1"><span class="story">${STORY[i]}</span>${ITEMS[i]}</legend><div class="opts">${[1,2,3,4,5,6,7].map(v=>`<label><input type="radio" name="answer" value="${v}" ${answers[i]===v?'checked':''} required aria-label="${v}점${v===1?' 전혀 아니다':v===7?' 매우 그렇다':''}"><span>${v}</span></label>`).join('')}</div><div class="scale"><span>전혀 아니다</span><span>매우 그렇다</span></div></fieldset>
-  <div class="quiz-actions"><p class="metadata">가장 나다운 대답을 골라주세요</p></div></form></section>`;
+  <form id="f"><fieldset class="question story-question"><legend tabindex="-1">${JOURNEY[i].prompt}</legend>
+  <div class="story-visual ${JOURNEY[i].motion}" aria-hidden="true"><img src="assets/story/${JOURNEY[i].image}.png" alt="" onerror="this.closest('.story-visual').hidden=true"><div class="scene-motion"></div></div>
+  <p class="story-narrative" id="story-context">${STORY[i]}</p>
+  <div class="story-choices" aria-describedby="story-context">${JOURNEY[i].choices.map(({text,value})=>`<label><input type="radio" name="answer" value="${value}" ${answers[i]===value?'checked':''} required><span><span class="choice-text">${text}</span><span class="choice-mark" aria-hidden="true"></span></span></label>`).join('')}</div></fieldset>
+  <div class="quiz-actions"><p class="metadata">이야기 속 당신의 행동을 골라주세요</p></div></form></section>`;
   document.querySelector('legend').focus({preventScroll:true});
   const f=document.getElementById('f');let submitted=false;
-  f.onchange=()=>{answers[i]=Number(new FormData(f).get('answer'));clearTimeout(advanceTimer);advanceTimer=setTimeout(()=>{if(questionIndex===i&&document.body.dataset.scene==='quiz')f.requestSubmit();},250);};
+  f.onchange=()=>{answers[i]=Number(new FormData(f).get('answer'));clearTimeout(advanceTimer);advanceTimer=setTimeout(()=>{if(questionIndex===i&&document.body.dataset.scene==='quiz')f.requestSubmit();},500);};
   document.getElementById('prev').onclick=()=>{questionIndex--;quiz();};
   f.onsubmit=e=>{e.preventDefault();if(submitted||answers[i]===null)return;submitted=true;clearTimeout(advanceTimer);if(i===9)result(score(answers));else{questionIndex++;quiz();}};
 }

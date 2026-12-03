@@ -1,4 +1,4 @@
-// TIPI (Gosling, Rentfrow & Swann, 2003) — public domain. 문항은 하룻밤 설화 여정으로 각색.
+// Big Five/TIPI 점수 구조를 참고한 창작 설화 테스트. 각색 문항의 심리측정 타당도는 검증되지 않음.
 // 원문 의미(성향·방향)는 유지: 1 외향적·열정적 / 2 비판적·잘 다툼(R) / 3 믿음직·자기관리 / 4 불안·쉽게 속상(R)
 // 5 새 경험에 열림 / 6 내성적·조용(R) / 7 공감·따뜻 / 8 덜렁댐(R) / 9 차분·안정 / 10 관습적(R)
 const STORY = [
@@ -24,6 +24,239 @@ const ITEMS = [
   '나는 평소에도 물건을 흘리거나 할 일을 깜빡하는 일이 잦다.',
   '나는 당황하지 않고 차분히 비 피할 곳을 찾는다.',
   '나는 늘 해 오던 익숙한 방식이 마음 편하다.',
+];
+// 행동 선택지는 내부 점수에만 연결하며 화면에는 숫자를 표시하지 않습니다.
+const JOURNEY = [
+  {
+    "prompt": "잔치에 도착한 당신은?",
+    "image": "village",
+    "motion": "embers",
+    "choices": [
+      {
+        "text": "잔치 한가운데로 들어가 사람들과 어울린다.",
+        "value": 7
+      },
+      {
+        "text": "가까운 자리에 앉아 옆 사람에게 말을 건다.",
+        "value": 5
+      },
+      {
+        "text": "가장자리에 머물며 잔치 분위기를 즐긴다.",
+        "value": 3
+      },
+      {
+        "text": "인적 드문 곳에서 풍악 소리만 듣는다.",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "prompt": "노인의 이야기에 어떻게 반응할까?",
+    "image": "elder",
+    "motion": "embers",
+    "choices": [
+      {
+        "text": "그런 일도 있었냐며 웃고 이야기를 듣는다.",
+        "value": 1
+      },
+      {
+        "text": "마음에 걸리지만 이야기 끝까지 기다린다.",
+        "value": 3
+      },
+      {
+        "text": "앞뒤가 다른 대목을 조심스럽게 되묻는다.",
+        "value": 5
+      },
+      {
+        "text": "말이 맞지 않는다고 바로 짚고 따진다.",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "prompt": "새벽길을 앞두고 무엇부터 할까?",
+    "image": "packing",
+    "motion": "glow",
+    "choices": [
+      {
+        "text": "짐과 길을 확인하고 새벽에 일어날 채비를 한다.",
+        "value": 7
+      },
+      {
+        "text": "꼭 필요한 물건과 출발 시각만 챙긴다.",
+        "value": 5
+      },
+      {
+        "text": "대강 짐을 모아 두고 나머지는 내일 생각한다.",
+        "value": 3
+      },
+      {
+        "text": "일단 쉬고, 아침에 눈뜨면 준비한다.",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "prompt": "그 소리를 들은 순간, 당신은?",
+    "image": "forest",
+    "motion": "mist",
+    "choices": [
+      {
+        "text": "바람에 꺾였겠거니 하고 걸음을 이어 간다.",
+        "value": 1
+      },
+      {
+        "text": "잠깐 멈춰 소리를 듣고 다시 걷는다.",
+        "value": 3
+      },
+      {
+        "text": "무엇이 있는지 자꾸 신경 쓰여 걸음이 느려진다.",
+        "value": 5
+      },
+      {
+        "text": "가슴이 철렁해 한동안 그 자리에서 움직이지 못한다.",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "prompt": "어느 길로 발을 내디딜까?",
+    "image": "fork",
+    "motion": "mist",
+    "choices": [
+      {
+        "text": "안개 너머 무엇이 있을지 궁금해 새 길로 간다.",
+        "value": 7
+      },
+      {
+        "text": "새 길을 조금 살펴본 뒤 더 가 볼지 정한다.",
+        "value": 5
+      },
+      {
+        "text": "익숙한 길을 걷되 낯선 길 쪽도 눈여겨본다.",
+        "value": 3
+      },
+      {
+        "text": "잘 닦인 길을 따라 편안하게 산을 오른다.",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "prompt": "오늘 밤은 어디에서 쉬고 싶을까?",
+    "image": "inn",
+    "motion": "glow",
+    "choices": [
+      {
+        "text": "북적이는 마루에 앉아 새로운 사람들을 만난다.",
+        "value": 1
+      },
+      {
+        "text": "몇 사람과 이야기를 나누다 방으로 들어간다.",
+        "value": 3
+      },
+      {
+        "text": "조용한 자리에 앉아 일행 한 명과만 이야기한다.",
+        "value": 5
+      },
+      {
+        "text": "빈방에 들어가 혼자 쉬며 기운을 되찾는다.",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "prompt": "울고 있는 아이를 발견한 당신은?",
+    "image": "child",
+    "motion": "glow",
+    "choices": [
+      {
+        "text": "아이 곁에 앉아 울음이 잦아들 때까지 기다린다.",
+        "value": 7
+      },
+      {
+        "text": "어디로 가야 하는지 다정하게 말을 건다.",
+        "value": 5
+      },
+      {
+        "text": "길을 아는 어른을 불러 아이와 연결해 준다.",
+        "value": 3
+      },
+      {
+        "text": "주막 주인에게 상황을 알리고 길을 재촉한다.",
+        "value": 1
+      }
+    ]
+  },
+  {
+    "prompt": "두고 온 물건을 떠올려 보면?",
+    "image": "belongings",
+    "motion": "mist",
+    "choices": [
+      {
+        "text": "물건을 둔 자리가 떠올라 곧장 찾아간다.",
+        "value": 1
+      },
+      {
+        "text": "챙긴 물건을 하나씩 확인하면 금방 기억난다.",
+        "value": 3
+      },
+      {
+        "text": "몇 군데를 다시 돌아봐야 할 것 같다.",
+        "value": 5
+      },
+      {
+        "text": "무엇을 놓쳤는지도 헷갈려 한참 뒤적인다.",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "prompt": "갑자기 쏟아진 비, 당신의 반응은?",
+    "image": "rain",
+    "motion": "rain",
+    "choices": [
+      {
+        "text": "갑작스러운 비에 당황해 마음부터 조급해진다.",
+        "value": 1
+      },
+      {
+        "text": "일정이 틀어질까 걱정하며 주변을 두리번거린다.",
+        "value": 3
+      },
+      {
+        "text": "잠깐 놀라지만 숨을 고르고 처마를 찾는다.",
+        "value": 5
+      },
+      {
+        "text": "침착하게 몸을 피하고 비가 잦아들기를 기다린다.",
+        "value": 7
+      }
+    ]
+  },
+  {
+    "prompt": "산신령에게 어떤 길을 청할까?",
+    "image": "spirit",
+    "motion": "mist",
+    "choices": [
+      {
+        "text": "처음 보는 풍경과 낯선 경험이 있는 길을 청한다.",
+        "value": 1
+      },
+      {
+        "text": "익숙한 길에서 조금 벗어나는 샛길을 청한다.",
+        "value": 3
+      },
+      {
+        "text": "아는 길을 따라가며 작은 변화만 만나고 싶다.",
+        "value": 5
+      },
+      {
+        "text": "마음 놓고 걸을 수 있는 익숙한 길을 청한다.",
+        "value": 7
+      }
+    ]
+  }
 ];
 const TRAITS = ['외향성', '친화성', '성실성', '정서 안정성', '개방성'];
 // [trait, reversed] per item, per the TIPI scoring key
@@ -80,4 +313,4 @@ const TYPES = {
   LLLLL: ['반달곰', '동굴 속에서 묵묵히 버티며 충전하는 은둔자'],
 };
 const typeOf = s => TYPES[s.map(x => x >= 4 ? 'H' : 'L').join('')];
-if (typeof module !== 'undefined') module.exports = { TYPES, typeOf, STORY, ITEMS, TRAITS, score, similarity, encode, decode };
+if (typeof module !== 'undefined') module.exports = { TYPES, typeOf, STORY, ITEMS, JOURNEY, TRAITS, score, similarity, encode, decode };

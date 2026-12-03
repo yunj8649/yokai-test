@@ -31,3 +31,35 @@
 
 /* 스토리 문항: 장면 한 줄 + 나라면? */
 .question legend .story{display:block;font-size:.55em;line-height:1.7;letter-spacing:0;color:#cbbfa9;margin-bottom:14px}
+/* 장면을 보고, 행동으로 답하는 설화 여정 */
+.quiz:has(.story-question){padding-top:80px;background:linear-gradient(#090a0bf2,#090a0be8),url('assets/a/gate.png') center/cover}
+.story-question{padding:24px 0 0;width:100%}
+.story-question legend{float:none;min-height:0;width:100%;font-size:clamp(24px,4vw,32px);line-height:1.45;margin:0 0 16px;text-align:left;letter-spacing:-.025em}
+.story-visual{position:relative;isolation:isolate;overflow:hidden;height:clamp(145px,23svh,230px);border-radius:10px;background:#1d1d1b;border:1px solid #d4c0a31c}
+.story-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%;animation:scene-breathe 4.5s ease-out both}
+.story-visual:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 60%,#090a0b66)}
+.scene-motion{position:absolute;inset:-20%;pointer-events:none;opacity:.2}
+.mist .scene-motion{background:radial-gradient(ellipse at 20% 80%,#cdd7d455,transparent 55%),radial-gradient(ellipse at 80% 60%,#d8d1bd55,transparent 50%);filter:blur(14px);animation:scene-mist 4.5s ease-in-out both}
+.glow .scene-motion{background:radial-gradient(ellipse at 65% 55%,#e8ae6844,transparent 55%);mix-blend-mode:screen;animation:scene-glow 2s ease-in-out 2}
+.embers .scene-motion{background:radial-gradient(circle at 25% 70%,#ffd79c 0 1px,transparent 2px),radial-gradient(circle at 60% 85%,#ffb46a 0 1px,transparent 2px),radial-gradient(circle at 76% 50%,#f9c282 0 1px,transparent 2px);animation:scene-embers 4s ease-out both}
+.rain .scene-motion{background:repeating-linear-gradient(108deg,transparent 0 24px,#c7d1d533 25px,transparent 26px 44px);animation:scene-rain .7s linear 6;opacity:.28}
+.story-narrative{color:#c9c0b1;font-family:var(--serif);font-size:15px;line-height:1.8;margin:16px 0 18px}
+.story-choices{display:grid;gap:9px;clear:both}
+.story-choices label{position:relative;cursor:pointer}
+.story-choices input{position:absolute;opacity:0;width:1px;height:1px}
+.story-choices label>span{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:13px 16px;border:1px solid #d8c6aa3b;border-radius:9px;background:#181819b3;color:#e5dccd;transition:background .18s,border-color .18s}
+.choice-text{font-size:15px;line-height:1.55}.choice-mark{flex:0 0 14px;height:14px;border:1px solid #b1a48e66;border-radius:50%}
+.story-choices label:hover>span{border-color:#c3aa7d99;background:#242121}
+.story-choices input:checked+span{border-color:#ba766c;background:#4a2425;color:#fff2df}
+.story-choices input:checked+span .choice-mark{background:#e9c5ad;border-color:#e9c5ad;box-shadow:inset 0 0 0 3px #4a2425}
+.story-question+.quiz-actions{padding-top:18px}.story-question+.quiz-actions .metadata{margin-bottom:0}
+@keyframes scene-breathe{from{transform:scale(1.035)}to{transform:scale(1)}}
+@keyframes scene-mist{from{transform:translateX(-5%);opacity:.15}to{transform:translateX(5%);opacity:.3}}
+@keyframes scene-glow{50%{opacity:.5}}
+@keyframes scene-embers{from{transform:translateY(8%);opacity:.5}to{transform:translateY(-20%);opacity:0}}
+@keyframes scene-rain{to{transform:translate(-12px,28px)}}
+@media(max-width:360px){.story-question legend{font-size:24px}.story-choices label>span{padding:12px}.choice-text{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.story-visual img,.scene-motion{animation:none!important}.scene-motion{display:none}.story-choices label>span{transition:none}}
+
+/* 장면 그림이 아직 없으면 자리째 숨김 */
+.story-visual[hidden]{display:none!important}
