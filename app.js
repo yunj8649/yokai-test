@@ -61,7 +61,7 @@ function quiz() {
   <div class="quiz-actions"><button type="button" class="quiet" id="prev" ${i===0?'disabled':''}>이전 질문</button><button class="primary" id="next" ${answers[i]===null?'disabled':''}>${i===9?'나의 요괴 만나기':'다음 질문'}</button></div></form>`;
   document.querySelector('legend').focus({preventScroll:true});
   const f=document.getElementById('f');
-  f.onchange=()=>{answers[i]=Number(new FormData(f).get('answer'));document.getElementById('next').disabled=false;};
+  f.onchange=()=>{answers[i]=Number(new FormData(f).get('answer'));document.getElementById('next').disabled=false;setTimeout(()=>{if(questionIndex===i)f.requestSubmit();},220);};
   document.getElementById('prev').onclick=()=>{questionIndex--;quiz();};
   f.onsubmit=e=>{e.preventDefault();if(answers[i]===null)return;if(i===9){result(score(answers));}else{questionIndex++;quiz();}};
 }
@@ -110,6 +110,8 @@ function result(me) {
   const link = `${location.href.split('#')[0]}#p=${encode(me)}`;
   app.innerHTML = `
     <section class="result-card"><span class="seal">설화 속 나의 모습</span>${character(typeOf(me)[0])}<h1 class="big" tabindex="-1">${typeOf(me)[0]}</h1><p>${typeOf(me)[1]}</p></section><div class="result-details">
+    <button class="primary" id="share">${partner ? '다른 사람과도 해보기' : `친구는 어떤 요괴일까? 궁합 링크 보내기`}</button>
+
     ${partner ? `<p style="text-align:center"><b>${typeOf(me)[0]} × ${typeOf(partner)[0]}</b> · 성격 닮은 정도 <b>${similarity(me, partner)}%</b></p>` : ''}
     ${TRAITS.map((t, i) => `
       <div class="trait"><p><b>${t}</b> ${DESC[i][me[i] >= 4 ? 1 : 0]}</p>
@@ -117,7 +119,6 @@ function result(me) {
     ${partner ? '<p><small>먹색 = 나, 붉은색 = 친구</small></p>' : ''}
     ${mySection(me)}
     ${partner ? compatSection(me) : ''}
-    <button class="primary" id="share">${partner ? '다른 사람과도 해보기' : `친구는 어떤 요괴일까? 궁합 링크 보내기`}</button>
     <p><small>TIPI (Gosling et al., 2003) 기반 · 재미용 결과이며 진단이 아닙니다.</small></p><button class="quiet" id="restart">다시 만나보기</button><p class="notice" id="share-status" role="status"></p></div>`;
   window.scrollTo(0,0);
   document.querySelector('.big').focus({preventScroll:true});

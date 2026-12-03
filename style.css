@@ -2,3 +2,27 @@
 /* 먹빛 설화: 한지, 먹, 주홍 낙관 */
 :root{color-scheme:light;--gold:#35302a;--muted:#746e64;--ink:#eee6d7}body{background:radial-gradient(ellipse at 0 10%,#c9c0ae55,transparent 55%),repeating-linear-gradient(8deg,#ffffff0a 0 1px,transparent 1px 4px),#eee6d7;color:#38352e}.masthead{border-bottom-color:#4d47353a}.masthead a{color:#302b25}.masthead span,footer{color:#736c60}.eyebrow{color:#8d3e31}.primary{border:1px solid #39332b;background:#302e29;color:#f5eddd;box-shadow:none}.quiet{color:#6e6356}.question{border-color:#6c604540;background:#f6f0e460}.opts span{border-color:#998d79;color:#4a4033}.opts input:checked+span{background:#413930;color:#fff7e6;box-shadow:none}.opts label:hover span{border-color:#4b3f30}.progress{background:#cfc5b4}.progress span{background:#8d4435}.result-card{border-color:#8a7963;background:radial-gradient(ellipse,#f8f1e3,#e7dcc8);box-shadow:0 16px 60px #4b3c2310}.result-card:before{border-color:#9d8b6938}.character{mix-blend-mode:multiply}.seal{border:2px solid #9e4839;color:#9e4839;writing-mode:vertical-rl;position:absolute;right:26px;top:30px;padding:7px;font-size:13px;letter-spacing:3px}.trait p{color:#756b5d}.trait b{color:#3b332b}.bar{background:#d9cdbb}.bar span{background:#514b42}.bar.p span{background:#a15444}.result-details #unlock{background:#e7dcc8;border-color:#a08c6f;color:#44382c}small{color:#7b7264}.at-gate{background:#151817;color:#ddd8c9}.at-gate .masthead{border-bottom-color:#aca48e30}.at-gate .masthead a,.at-gate h1{color:#e5decb}.at-gate .masthead span,.at-gate footer,.at-gate small{color:#a39e91}.at-gate .eyebrow{color:#c4aa86}.at-gate .primary{background:#e4d9c3;border-color:#e4d9c3;color:#282923}.at-gate .quiet{color:#bdb6a7}.gate-stage{border-color:#6b675b;box-shadow:0 0 90px #d9caaa0a;background:radial-gradient(ellipse,#fff5d4,#a9a18a 25%,#4c5045 55%,#151817 80%)}.gate-light{font-size:24px}.gate-caption{color:#e0d7c2!important}button:focus-visible,a:focus-visible,input:focus-visible+span{outline-color:#a4513a}.big:focus,legend:focus{outline:none}
 .gate-stage{width:min(100%,340px);height:auto;aspect-ratio:2/3;background:url('assets/gate.png') center/100% 100%;overflow:hidden}.door{top:52.5%;bottom:14.5%;width:26%;background-size:384.615% 303.03%}.door.left{left:24%;background-position:32.4324% 78.3582%}.door.right{right:24%;background-position:67.5676% 78.3582%}.gate-light{inset:52.5% 24% 14.5%;background:radial-gradient(ellipse,#fff0c4,#aaa48f 60%,#41463d);font-size:16px;padding:12px}.gate-caption{bottom:8px;font-size:11px;letter-spacing:3px}.intro .primary{width:min(100%,340px)}
+
+/* UI 손질: 모바일 우선 */
+body{word-break:keep-all;overflow-wrap:anywhere}
+.big{letter-spacing:2px}
+.seal{writing-mode:horizontal-tb;position:static;display:inline-block;margin-bottom:6px;padding:3px 10px;font-size:12px}
+.character{clip-path:inset(1% 7%)}
+.result-details>#share{margin:0 0 28px}
+.locked{max-height:150px;-webkit-mask-image:linear-gradient(#000 20%,transparent);mask-image:linear-gradient(#000 20%,transparent)}
+.result-details .unlock{margin:-8px 0 36px;padding:16px;min-height:54px;background:#9e4839;border:0;color:#fff8ec;font-weight:700;font-size:16px;box-shadow:0 6px 20px #9e483933}
+.result-details h2{margin:40px 0 12px;font-size:24px}
+@media(max-width:600px){
+  #app{padding:20px 18px 32px}
+  h1{font-size:28px;margin:10px 0 14px}
+  .intro .sub{margin:0 0 18px;font-size:15px}
+  .gate-stage{width:min(100%,220px)}
+  .intro .primary{width:100%;margin-top:16px}
+  .quiz-head{margin-bottom:12px}
+  .quiz-head h1{font-size:22px}
+  .quiz-head p{display:none}
+  .progress{margin:14px 0 6px}
+  .question legend{font-size:21px;margin-bottom:24px}
+  .big{font-size:40px}
+}
+.quiz-actions #next{visibility:hidden}
